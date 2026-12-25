@@ -18,7 +18,7 @@ The assistant compares a résumé with a job description, builds an application 
 
 I developed the **Manager Agent** and contributed to the FastAPI backend. The manager coordinates three specialized agents, validates structured results and checks source references in the planning agent’s RAG output.
 
-Across three simulated submissions, the workflow made **4 agent calls**, **55.6% fewer** than the 9 calls needed to run every agent each time. The Manager’s **35 integration tests** cover result reuse, retries and recovery after failed saves.
+Across three simulated submissions, the workflow made **4 agent calls**, **55.6% fewer** than the 9 calls needed to run every agent each time. The Manager’s **33 integration tests** cover result reuse, retries and recovery after failed saves.
 
 <details>
 <summary><strong>Technical Highlight — Reusing Agent Results</strong></summary>
