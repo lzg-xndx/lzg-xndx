@@ -8,20 +8,20 @@ Expected graduation in July 2027
 
 ## Selected Projects
 
-Across these team projects, I worked on backend APIs, authentication and AI agent orchestration.
+My projects cover AI applications, backend APIs and access control.
 
-### System Health Dashboard
+### AI Operations Assistant
 
-The dashboard helps operations teams track service health and identify outdated monitoring data.
+**RAG for shift handoffs** · My prototype uses BM25 to find relevant runbooks the operator can access. An optional local Ollama model drafts shift notes with citations from the retrieved excerpts and monitoring data.
 
-I built service registration APIs in Java with Spring Boot and implemented session-based login with Spring Security. I used JUnit and MockMvc to verify that logging out invalidates the session.
+**AI Agent for alert investigation** · In the full application, the agent selects tools to query metrics, review alert history and search runbooks. Operators approve proposed changes before they take effect.
 
 <details>
-<summary><strong>Technical Highlight — Concurrent Registration</strong></summary>
+<summary><strong>Technical Highlight — From Alert to Operator Review</strong></summary>
 
-When two operators register the same service at once, both requests can pass the initial duplicate check. I added a MySQL unique constraint on the combination of service name, type and host to prevent a second record from being created.
+When memory usage reaches 94% against a 90% threshold, the runbook suggests comparing heap usage before and after the last release. A single reading cannot establish a memory leak.
 
-In the team's concurrency test, one request returned `201 Created` and the other returned `409 Conflict`. Only one record remained in the test database.
+The operator reviews the evidence before acknowledging the alert. Retrying the same confirmation returns the original receipt. Fresh measurements are needed to verify recovery.
 
 </details>
 
