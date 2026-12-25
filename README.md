@@ -8,35 +8,31 @@ Expected graduation in July 2027
 
 ## Selected Projects
 
-My projects cover AI applications, backend APIs and access control.
-
-### AI Operations Assistant
-
-**RAG for shift handoffs** · My prototype uses BM25 to find relevant runbooks the operator can access. An optional local Ollama model drafts shift notes with citations from the retrieved excerpts and monitoring data.
-
-**AI Agent for alert investigation** · In the full application, the agent selects tools to query metrics, review alert history and search runbooks. Operators approve proposed changes before they take effect.
-
-<details>
-<summary><strong>Technical Highlight — From Alert to Operator Review</strong></summary>
-
-When memory usage reaches 94% against a 90% threshold, the runbook suggests comparing heap usage before and after the last release. A single reading cannot establish a memory leak.
-
-The operator reviews the evidence before acknowledging the alert. Retrying the same confirmation returns the original receipt. Fresh measurements are needed to verify recovery.
-
-</details>
+I build AI applications and backend services, with a focus on reliable workflows and data quality.
 
 ### AI Career Assistant
 
-The assistant compares a résumé with a job description and helps applicants prepare for interviews.
+The assistant compares a résumé with a job description, builds an application plan and helps candidates prepare for interviews.
 
-I developed the Manager Agent in Python and helped build the backend APIs with FastAPI. The manager checks prerequisites, coordinates specialist agents and tracks each task through completion.
+I developed the **Manager Agent** in Python and contributed to the FastAPI backend. The manager coordinates three specialized agents, validates structured results and checks source references in the RAG module’s output.
 
 <details>
-<summary><strong>Technical Highlight — Failure Recovery</strong></summary>
+<summary><strong>Technical Highlight — Reusing Agent Results</strong></summary>
 
-A save can succeed even if the manager never receives confirmation. Before calling the agent again, the manager checks for a saved result and reuses it if available.
+When only the candidate’s job preferences change, the manager reruns the planning agent and reuses the résumé match and interview preparation. Across three simulated submissions, the workflow made **4 agent calls**. Running all three agents every time would have taken **9 calls**.
 
-An integration test simulates a lost confirmation after a successful SQLite write. It checks that the task completes with a single call to the simulated interview agent.
+</details>
+
+### System Health Dashboard
+
+I used **Java and Spring Boot** to build APIs for system registration and monitoring data. I implemented session-based authentication and role checks with Spring Security, and enforced unique registrations in MySQL.
+
+**AI-assisted operations** · When a reading is missing or more than five minutes old, the assistant treats current availability as unknown. It can retrieve runbooks and propose alert updates for an operator to approve.
+
+<details>
+<summary><strong>Technical Highlight — Concurrent Registration</strong></summary>
+
+Two requests can both pass an initial duplicate check. A unique constraint on the system name, type and host protects the final write. In a MySQL concurrency check, one request returned `201 Created`, the other returned `409 Conflict` and only one record remained.
 
 </details>
 
